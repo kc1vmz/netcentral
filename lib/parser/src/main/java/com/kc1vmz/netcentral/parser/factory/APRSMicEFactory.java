@@ -26,6 +26,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.kc1vmz.netcentral.parser.exception.ParserException;
+import com.kc1vmz.netcentral.aprsobject.constants.MicEConstant;
 import com.kc1vmz.netcentral.aprsobject.enums.MicECommentType;
 import com.kc1vmz.netcentral.aprsobject.object.APRSMicE;
 import com.kc1vmz.netcentral.parser.util.AgwHeaderParser;
@@ -58,7 +59,66 @@ public class APRSMicEFactory {
         ret.setSymbolTableId(StringUtils.stringify(data[7]));
         ret.setSymbolTableCode(StringUtils.stringify(data[8]));
 
-        ret.setStatus(new String (Arrays.copyOfRange(data, 9, data.length)));
+        ret.setStatus(removeDeviceInformation(new String (Arrays.copyOfRange(data, 9, data.length))));
+
+        return ret;
+    }
+
+    private static String removeDeviceInformation(String status) {
+        String ret = status;
+
+        if ((status == null) || (status.isBlank()) || (status.isEmpty())) {
+            return ret;
+        }
+
+        if ((status.startsWith(MicEConstant.MICE_PREFIX_MESSAGE_CAPABLE)) ||
+            (status.startsWith(MicEConstant.MICE_PREFIX_MESSAGE_NOT_CAPABLE))) {
+            // could be - find suffixes
+
+            if ((status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_VX8)) ||   
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM350)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_VX8G)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FT1D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FT2D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FT3D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM300D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM200D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FT5D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM500D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM510D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTX1)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM310D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM100D)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_YAESU_FTM400DR)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_ANYTONE_D578UV)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_ANYTONE_D878UV)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_BYONICS_TINYTRACK3)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_BYONICS_TINYTRACK4)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_HINZTEC_ANYFROG)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_KISSOZ_TRACKER)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_NOR_AVRT9)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_SQ8L_VPTRACKER)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_SAINSONIC_AP510)) ||
+                (status.endsWith(MicEConstant.MICE_SUFFIX_APRSDROID))) {
+                    ret = status.substring(1, status.length()-2);
+                }
+        } else if ((status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD710)) &&
+                   (status.endsWith(MicEConstant.MICE_LEGACY_SUFFIX_KENWOOD_THD710))) {
+            ret = status.substring(1, status.length()-1);
+        } else if (status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD700)) {
+            ret = status.substring(1);
+        } else if ((status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD75)) &&
+                   (status.endsWith(MicEConstant.MICE_LEGACY_SUFFIX_KENWOOD_THD75))) {
+            ret = status.substring(1, status.length()-1);
+        } else if ((status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD74)) &&
+                   (status.endsWith(MicEConstant.MICE_LEGACY_SUFFIX_KENWOOD_THD74))) {
+            ret = status.substring(1, status.length()-1);
+        } else if ((status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD72)) &&
+                   (status.endsWith(MicEConstant.MICE_LEGACY_SUFFIX_KENWOOD_THD72))) {
+            ret = status.substring(1, status.length()-1);
+        } else if (status.startsWith(MicEConstant.MICE_LEGACY_PREFIX_KENWOOD_THD7A)) {
+            ret = status.substring(1);
+        }
 
         return ret;
     }
