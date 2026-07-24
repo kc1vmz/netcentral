@@ -25,7 +25,7 @@ public class ConvertLonLat {
 
     public static double convertLatitude(String latitude) {
         double ret = INVALID_VALUE;
-        if (latitude.equals("9000.00N")) {
+        if ((latitude == null) || (latitude.equals("9000.00N"))) {
             return ret;
         }
         String degreesStr = null;
@@ -64,7 +64,7 @@ public class ConvertLonLat {
 
     public static double convertLongitude(String longitude) {
         double ret = INVALID_VALUE;
-        if (longitude.equals("18000.00W")) {
+        if ((longitude == null) || (longitude.equals("18000.00W"))) {
              return ret;
         }
         String degreesStr = null;
