@@ -18,4 +18,4 @@
     http://www.kc1vmz.com
 */
 
-export const netCentralVersion = "1.0.27";
+export const netCentralVersion = "1.0.28";

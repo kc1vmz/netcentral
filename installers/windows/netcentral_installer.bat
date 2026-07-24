@@ -53,7 +53,7 @@ SET NC_OSMPC_TEMP_DIR=%TEMP%\netcentral
 SET NC_DB_FILE=%NC_OSMPC_TEMP_DIR%\db
 SET NC_TR_APRSIS=Y
 SET NC_TR_APRSIS_QUERY=r/42.222/-71.57/500
-SET NC_VERSION=1.0.27
+SET NC_VERSION=1.0.28
 SET NC_DB_CREATE=Y
 SET NC_DB_H2=N
 SET NC_JAVA_INSTALL=N
@@ -71,7 +71,7 @@ SET NC_TR_KISS_CMD2=
 SET NC_TR_KISS_DIGI_PATH=WIDE2-1,WIDE1-1
 
 REM Prompt the user for input
-SET /P "NC_VERSION=What version of Net Central? (Default: 1.0.27): "
+SET /P "NC_VERSION=What version of Net Central? (Default: 1.0.28): "
 SET /P "NC_INSTALL_DIR=Where should Net Central be installed? (Default: %NC_INSTALL_DIR%): "
 SET /P "NC_TEMP_DIR=Where should Net Central temp space be located? (Default: %NC_TEMP_DIR%): "
 SET /P "NC_DB_H2=Do you want to use a local low-performance database (y/N)?: "
