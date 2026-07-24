@@ -15,3 +15,4 @@ copy ..\ui\net-central-ui\target\netcentral-ui*.zip target
 copy ..\documents\target\netcentral-documents*.zip target
 copy ..\installers\linux\netcentral_installer.sh target
 copy ..\installers\linux\netcentral_uninstaller.sh target
+copy ..\installers\windows\netcentral_installer.bat target

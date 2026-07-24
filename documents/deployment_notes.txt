@@ -1,5 +1,6 @@
 This document attempts to describe all of the steps and nuances of deploying Net Central onto different operating systems.
-It is best to get Net Central running against an APRS-IS server then add radio support.  This is to prove that Net Central is working before introducing the nuances of each radio.
+It is best to get Net Central running against an APRS-IS server then add radio support.  
+This is to prove that Net Central is working before introducing the nuances of each radio.
 
 For Linux, this guide assumes you are NOT running as root.
 
@@ -38,16 +39,24 @@ If running on Microsoft Windows, make sure you have applied all available update
 
 Automated installations
 
+Linux
+
 To automatically install Net Central on a Linux system, use the netcentral_installer.sh bash script to install Net Central from source or from pre-built components.
-It can be found in Github at https://github.com/kc1vmz/netcentral/blob/8caac813b88ea10e3657a1a18ab741acb8f7166f/installers/linux/netcentral_installer.sh or as part of any specific release
-https://github.com/kc1vmz/netcentral/releases .
+It can be found in Github as part of any specific release https://github.com/kc1vmz/netcentral/releases .
 
 Download using wget (wget https://github.com/kc1vmz/netcentral/blob/8caac813b88ea10e3657a1a18ab741acb8f7166f/installers/linux/netcentral_installer.sh), 
 make the download executable (chmod +x netcentral_installer.sh), and then run ./netcentral_installer.sh.
 
 It will automatically install all dependencies.
 
-There is no automated installation for Microsoft Windows.
+Microsoft Windows
+
+To automatically install Net Central on a Microsoft Windows system, use the netcentral_installer.bat script to install Net Central from pre-built components.
+It can be found in Github as part of any specific release https://github.com/kc1vmz/netcentral/releases .
+
+Download froma web browser or curl and then run netcentral_installer.bat
+
+You MUST have previously installed all pre-requisite software, including Java, NodeJS, and optionally MySQL.
 
 
 Install Java 21 JDK
@@ -57,6 +66,8 @@ Be sure that JAVA_HOME is properly set to allow Maven and Net Central to work la
 
 The easiest way to install Java 21 on Linux is to run the following command:   sudo apt install default-jdk -y or sudo yum install java-21-openjdk-devel -y
 
+The easiest way to install Java 21 on Microsoft Windows is using the MSI installer.
+
 
 Install MySQL
 
@@ -65,12 +76,24 @@ I have only tested with MySQL 8.
 
 The easiest way to install MySQL on Linux is to run the following command: sudo apt install mariadb-server -y or sudo yum install mariadb-server -y
 
+The easiest way to install MySQL on Microsoft Windows is using the MSI installer.
+
+
+Install Node.JS
+
+Node.JS can be downloaded from https://nodejs.org/en/download 
+
+The easiest way to install MySQL on Microsoft Windows is using the MSI installer.
+
 
 Initialize MySQL
 
 Once MySQL is installed and running, you need to create the schema/database and the Net Central user to access it.
 
 The easiest way to execute this SQL against a MySQL server on Linux is to run the following command: sudo mysql -u root -p
+
+On Microsoft Windows, there are several clients you can use, including the MySQL Workbench.
+
 Note: there is no password by default
 
 There are two separate databases used in Net Central - one for the server and one for the osm-proxy-cache (OpenStreetMap proxy/cache)
@@ -245,7 +268,9 @@ Make sure the environment variables are in the proper format for the operating s
 
 Each additional transceiver (KISS, Kenwood, others) have their own environment variables as well.  See the end of this document for all variables.
 
-For Windows, use the Advanced options to set system-wide environment variables so all apps (Command Prompt, VS Code, etc) can see them.
+For Micorosft Windows, use the Advanced options to set system-wide environment variables so all apps (Command Prompt, VS Code, etc) can see them.
+If using the netcentral_installer.bat, it will generate a netcentral_start.bat with all the environment variables.
+
 For Linux, add the variables into the /etc/environment file or equivalent for your Linux distribution.
 
 
@@ -255,6 +280,8 @@ Make sure NodeJS is installed prior to starting the Net Central UI.
 For Linux, change to the ./ui/net-central-ui directory and run:
   sudo apt install npm -y
   npm install
+
+For Microsoft Windows, download the MSI installer and complete the installation.
 
 
 Pre-run configuration steps
@@ -273,6 +300,8 @@ Optional - If you choose to make you Net Central UI available on a public IP add
 
 Run Net Central Server and UI
 
+On Microsoft Windows, if you used the netcentral_installer.bat file to install Net Central, it will generate netcentral_start.bat that contains all of the environment variables and commands to run all configured components.
+
 To run Net Central server from a command prompt / terminal, do the following:
   From the Net Central source code directory, change directory to ./netcentral-server/target
   Run "ls netcentral-server*.jar" or  "dir netcentral-server*.jar" to find the jar filename
@@ -290,12 +319,7 @@ To run Net Central APRS-IS transceiver from a command prompt / terminal, do the 
   Run "java -jar filename.jar" using the file name (with version) from last step
   You will see log errors until you complete the configuration below.
 
-To run Net Central UI from a command prompt / terminal on Linux, do the following:
-  From the Net Central source code directory, change directory to ./ui/net-central-ui
-  Run "npm run dev" to start the UI.
-
-To run Net Central UI from a command prompt / terminal on Windows, do the following:
-  Do all steps from a Linux subsystem such as Ubuntu or Debian
+To run Net Central UI from a command prompt / terminal, do the following:
   From the Net Central source code directory, change directory to ./ui/net-central-ui
   Run "npm run dev" to start the UI.
 

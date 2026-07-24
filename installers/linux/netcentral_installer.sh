@@ -1,8 +1,28 @@
 #!/bin/bash
 # Determine OS name
+# Net Central
+# Copyright (c) 2025, 2026 John Rokicki KC1VMZ
+# 
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+# 
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# 
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# http://www.kc1vmz.com
+# 
 NC_OS=$(uname)
 if [ "$NC_OS" = "Linux" ]; then
   echo "Welcome to the Net Central installer for Linux"
+  echo Copyright (c) 2026 John Rokicki KC1VMZ - Licensed under GPL v3
+  echo https://www.kc1vmz.com
 
   if [ -n "${NETCENTRAL_SERVER_TEMP_DIR+x}" ]; then
     echo A previous version of Net Central was detected. Please uninstall then reinstall.
@@ -842,7 +862,6 @@ if [ "$NC_OS" = "Linux" ]; then
   NC_TR_KISS_DIGI_PATH=
 
 elif [ "$NC_OS" = "Darwin" ]; then
-
   echo "This is a Mac Machine - not yet supported"
   exit 1
 else
